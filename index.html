@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сообщение клиенту · Kiryl</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="context.js"></script>
+<script defer src="app.js"></script>
+<main>
+  <header>
+    <strong><i><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8 8l13 13M8 16L21 3"/></svg></i>Kiryl</strong>
+    <div id="languages" role="group" aria-label="Язык сообщения"></div>
+  </header>
+  <h1>Сообщение клиенту</h1>
+  <p>Выбери ситуацию</p>
+  <div id="choices" role="group" aria-label="Ситуация"></div>
+  <section hidden>
+    <div class="fields">
+      <label><span></span><input id="client" autocomplete="off" placeholder="Имя" required></label>
+      <label><span></span><input id="time" autocomplete="off" placeholder="14:30" aria-describedby="error"></label>
+    </div>
+    <small id="error" role="alert"></small>
+    <h2>Предпросмотр</h2>
+    <article></article>
+    <button id="copy" disabled><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/></svg><span></span></button>
+    <div role="status"></div>
+  </section>
+</main>
+</html>
