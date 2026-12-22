@@ -16,7 +16,7 @@
   <div id="choices" role="group" aria-label="Ситуация"></div>
   <section hidden>
     <div class="fields">
-      <label><span></span><input id="client" autocomplete="off" placeholder="Имя" required></label>
+      <label><span></span><input id="client" autocomplete="off" placeholder="Имя" aria-describedby="name-error" required><small id="name-error" role="alert"></small></label>
       <label><span></span><input id="time" autocomplete="off" placeholder="14:30" aria-describedby="error"></label>
     </div>
     <small id="error" role="alert"></small>
