@@ -5,6 +5,8 @@ const preview = $('article'), feedback = $('[role=status]');
 let language = appContext.defaultLanguage;
 let current;
 let revision = 0;
+let nameTouched = false;
+const namePattern = /^[\p{Script=Latin}\p{Script=Cyrillic}]+(?:[ '’ʼ-][\p{Script=Latin}\p{Script=Cyrillic}]+)*$/u;
 
 $('label span').textContent = ui.name;
 $('label:last-child span').textContent = ui.time;
@@ -35,6 +37,7 @@ languages.forEach(code => option($('#languages'), code, code === language, () =>
 }));
 situations.forEach((item, index) => option($('#choices'), item.label, false, () => {
   current = item;
+  nameTouched = false;
   $('section').hidden = false;
   client.value = time.value = '';
   time.parentElement.hidden = !item.requiresTime;
@@ -46,16 +49,25 @@ function render() {
   revision++;
   feedback.textContent = '';
   const name = client.value.trim();
+  const validName = namePattern.test(name.normalize('NFC'));
+  const showNameError = nameTouched && document.activeElement !== client && !validName;
+  client.setAttribute('aria-invalid', showNameError);
+  $('#name-error').textContent = showNameError ? ui.nameError : '';
   const validTime = !current.requiresTime || /^([01]\d|2[0-3]):[0-5]\d$/.test(time.value);
-  const invalid = !!time.value && !validTime;
+  const invalid = document.activeElement !== time && !!time.value && !validTime;
   time.setAttribute('aria-invalid', invalid);
   $('#error').textContent = invalid ? ui.timeError : '';
   preview.lang = language.toLowerCase();
   preview.textContent = current[language].replace(/\[Имя\]|\[Время\]/g, token =>
     (token === '[Имя]' ? name : time.value) || token);
-  copy.disabled = !name || !validTime;
+  copy.disabled = !validName || !validTime;
 }
 client.oninput = time.oninput = render;
+client.onfocus = time.onfocus = time.onblur = render;
+client.onblur = () => {
+  nameTouched = true;
+  render();
+};
 
 copy.onclick = async () => {
   const version = ++revision;
