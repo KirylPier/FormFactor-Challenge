@@ -37,6 +37,7 @@ languages.forEach(code => option($('#languages'), code, code === language, () =>
 }));
 situations.forEach((item, index) => option($('#choices'), item.label, false, () => {
   current = item;
+  $('#hint').hidden = true;
   nameTouched = false;
   $('section').hidden = false;
   client.value = time.value = '';
